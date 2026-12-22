@@ -1,11 +1,12 @@
 {
   "app-id": "dev.diegovsky.Riff",
   "runtime": "org.gnome.Platform",
-  "runtime-version": "50",
+  "runtime-version": "51",
   "sdk": "org.gnome.Sdk",
   "sdk-extensions": [
     "org.freedesktop.Sdk.Extension.rust-stable",
-    "org.freedesktop.Sdk.Extension.openjdk25"
+    "org.freedesktop.Sdk.Extension.openjdk25",
+    "org.freedesktop.Sdk.Extension.llvm22"
   ],
   "command": "riff",
   "finish-args": [
@@ -14,13 +15,15 @@
     "--socket=fallback-x11",
     "--socket=wayland",
     "--socket=pulseaudio",
+    "--filesystem=xdg-run/pipewire-0:ro",
     "--device=dri"
   ],
   "separate-locales": false,
   "build-options": {
-    "append-path": "/usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/openjdk25/bin",
+    "append-path": "/usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/openjdk25/bin:/usr/lib/sdk/llvm22/bin",
     "env": {
       "CARGO_HOME": "/run/build/riff/cargo",
+      "LIBCLANG_PATH": "/usr/lib/sdk/llvm22/lib",
       "OPENAPI_GENERATOR_JAR": "/run/build/riff/openapi-generator-cli-7.12.0.jar",
       "RUST_BACKTRACE": "full",
       "RUST_LOG": "riff=debug"
@@ -38,8 +41,8 @@
         {
           "type": "git",
           "url": "https://github.com/Diegovsky/riff",
-          "commit": "cea6ea9fc8d091bc52677d636d9f114374977d46",
-          "tag": "26.10"
+          "commit": "d9d1ce375acce72075e2fd9ffdea2487a1ca6c4e",
+          "tag": "26.12"
         },
         {
           "type": "file",
